@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5b91">
+<title>Happy Birthday Maria 💗</title>
+<style>
+:root{--pink:#ff5b91;--rose:#ffb4ce;--deep:#a81755;--cream:#fff8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#7b1745;background:radial-gradient(circle at 20% 10%,#fff 0 5%,transparent 28%),linear-gradient(135deg,#ffe3ef,#fff7fb 48%,#ffd0e1);overflow-x:hidden}
+button{font:inherit}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 18px;position:relative;isolation:isolate}
+.glow{position:absolute;width:75vw;height:75vw;max-width:620px;max-height:620px;border-radius:50%;background:#ff9fc4;filter:blur(85px);opacity:.35;z-index:-1;animation:pulse 4s infinite alternate}
+@keyframes pulse{to{transform:scale(1.18);opacity:.58}}
+.panel{width:min(760px,100%);padding:clamp(24px,5vw,48px);border:1px solid #ffffffc9;border-radius:32px;background:#ffffffa8;box-shadow:0 22px 70px #c94b7c25;backdrop-filter:blur(12px)}
+.kicker{letter-spacing:4px;text-transform:uppercase;font: bold 11px Arial,sans-serif;color:#d13e79}
+h1{font-size:clamp(42px,9vw,78px);line-height:.98;margin:16px 0;color:#d92f78;text-shadow:0 4px 0 #fff}
+.subtitle{font-size:clamp(17px,3.5vw,22px);line-height:1.55;margin:16px auto 24px;max-width:520px}
+.photo-wrap{width:min(245px,65vw);height:min(310px,82vw);margin:24px auto 18px;padding:8px;background:linear-gradient(135deg,#fff,#ff8db6,#fff);border-radius:150px 150px 28px 28px;box-shadow:0 14px 35px #c33b7730;transform:rotate(-2deg);animation:float 4s ease-in-out infinite}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 38%;border-radius:145px 145px 22px 22px}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.btn{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(100deg,#ff4d8b,#e82d78);color:white;font-weight:bold;box-shadow:0 9px 22px #e72d783d;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.hint{font:12px Arial,sans-serif;color:#a44b70;margin-top:14px}
+.section{padding:70px 18px;text-align:center}
+.section h2{font-size:clamp(30px,6vw,48px);color:#d92f78;margin:0 0 12px}
+.message{max-width:700px;margin:20px auto;padding:28px;border-radius:26px;background:#ffffffb8;box-shadow:0 15px 45px #bd47731a;font-size:clamp(17px,3.5vw,21px);line-height:1.8}
+.gift{font-size:75px;display:block;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(5deg)}}
+.surprise{display:none;max-width:680px;margin:24px auto;padding:30px;border-radius:26px;background:linear-gradient(135deg,#fff,#ffe4ef);box-shadow:0 14px 45px #b72c6822;line-height:1.8;font-size:20px;animation:pop .6s both}
+.surprise.show{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.cake{font-size:clamp(75px,18vw,120px);filter:drop-shadow(0 10px 8px #b42c6a25);animation:float 3s infinite}
+footer{text-align:center;padding:35px 15px 50px;color:#a44b70;font:13px Arial,sans-serif}
+.floaty{position:fixed;top:-50px;pointer-events:none;z-index:5;animation:fall linear forwards;filter:drop-shadow(0 3px 3px #b52a6422)}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.heart-burst{position:fixed;left:50%;top:50%;z-index:10;pointer-events:none;font-size:26px;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(35deg);opacity:0}}
+.teddies{font-size:clamp(28px,6vw,44px);letter-spacing:8px;margin:22px 0}
+#musicNote{font:12px Arial,sans-serif;opacity:.7;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="glow"></div>
+ <div class="panel">
+  <div class="kicker">A little celebration made just for you</div>
+  <h1>Happy Birthday<br>Maria! 💗</h1>
+  <p class="subtitle">Today is all about smiles, sweet surprises, and beautiful moments. May your day be as lovely as your heart.</p>
+  <div class="photo-wrap"><img src="maria-photo.jpg" alt="Maria's birthday photo"></div>
+  <div class="teddies">🧸 💝 🧸</div>
+  <button class="btn" onclick="openSurprise()">Open Your Surprise 🎁</button>
+  <div class="hint">Tap the button for a little birthday magic ✨</div>
+ </div>
+</section>
+<section class="section">
+ <h2>Make a wish, Maria! ✨</h2>
+ <div class="cake">🎂</div>
+ <div class="message">May the year ahead bring you happiness, good health, new adventures, and countless reasons to smile. Keep shining and never stop being wonderfully you. 🌷</div>
+ <button class="btn" onclick="celebrate()">Make the screen sparkle 💖</button>
+ <div id="musicNote">Turn your sound on for the birthday song from your own device if you like.</div>
+</section>
+<section class="section">
+ <h2>A special little note 💌</h2>
+ <div id="surprise" class="surprise">
+  <div style="font-size:48px">💐💗🧸</div>
+  <strong>Dear Maria,</strong><br>
+  I hope this birthday brings you more joy than you can imagine. Thank you for being a special part of my world. Keep smiling, keep dreaming, and may every new chapter be beautiful. <br><br>
+  <span style="color:#d92f78;font-size:25px">Happy Birthday! ❤️</span>
+ </div>
+ <button class="btn" onclick="openSurprise()">Reveal the message 💌</button>
+</section>
+</main>
+<footer>Made with lots of birthday love 💗 · For Maria</footer>
+<script>
+const symbols=['💗','💖','💕','🌸','✨','🎀','🎈','🧸','💝'];
+function rain(count=34){
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span');el.className='floaty';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';el.style.fontSize=(18+Math.random()*22)+'px';
+  el.style.animationDuration=(3+Math.random()*4)+'s';el.style.animationDelay=(Math.random()*1.8)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+ }
+}
+function openSurprise(){
+ document.getElementById('surprise').classList.add('show');
+ document.getElementById('surprise').scrollIntoView({behavior:'smooth',block:'center'});
+ celebrate(55);
+}
+function celebrate(n=24){
+ rain(n);
+ const emojis=['💗','💖','💝','💕','✨','🌸'];
+ for(let i=0;i<24;i++){
+  const e=document.createElement('span');e.className='heart-burst';e.textContent=emojis[i%emojis.length];
+  e.style.setProperty('--x',(Math.random()*440-220)+'px');e.style.setProperty('--y',(Math.random()*440-220)+'px');
+  document.body.appendChild(e);setTimeout(()=>e.remove(),1500);
+ }
+}
+window.addEventListener('load',()=>setTimeout(()=>rain(18),500));
+</script>
+</body>
+</html>
